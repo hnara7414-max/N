@@ -1,0 +1,6 @@
+{
+  "name": "N — Connect. Create. Share.",
+  "description": "Next-generation social media, real-time messaging, stories, reels, voice/video calling, and AI creative studio platform.",
+  "requestFramePermissions": ["camera", "microphone", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
