@@ -1,13 +1,23 @@
 import { GoogleGenAI, Type } from '@google/genai';
 
-const ai = new GoogleGenAI({
-  apiKey: process.env.GEMINI_API_KEY,
-  httpOptions: {
-    headers: {
-      'User-Agent': 'aistudio-build',
-    },
-  },
-});
+let _ai: GoogleGenAI | null = null;
+
+function getAi(): GoogleGenAI {
+  if (!process.env.GEMINI_API_KEY) {
+    throw new Error('Gemini API key is not configured on the server.');
+  }
+  if (!_ai) {
+    _ai = new GoogleGenAI({
+      apiKey: process.env.GEMINI_API_KEY,
+      httpOptions: {
+        headers: {
+          'User-Agent': 'aistudio-build',
+        },
+      },
+    });
+  }
+  return _ai;
+}
 
 export interface ChatTurn {
   role: 'user' | 'model';
@@ -34,7 +44,7 @@ export async function runAssistantChat(
     },
   ];
 
-  const response = await ai.models.generateContent({
+  const response = await getAi().models.generateContent({
     model: 'gemini-4-hydrogen',
     contents,
     config: {
@@ -71,7 +81,7 @@ export async function analyzeAndEditPhoto(
     ? imageBase64.split(',')[1]
     : imageBase64;
 
-  const response = await ai.models.generateContent({
+  const response = await getAi().models.generateContent({
     model: 'gemini-4-hydrogen',
     contents: {
       parts: [

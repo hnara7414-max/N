@@ -4,7 +4,6 @@ import http from 'http';
 import path from 'path';
 import fs from 'fs';
 import rateLimit from 'express-rate-limit';
-import { createServer as createViteServer } from 'vite';
 import authRoutes from './src/server/routes-auth.ts';
 import socialRoutes, { UPLOADS_DIR } from './src/server/routes-social.ts';
 import chatAdminRoutes from './src/server/routes-chat-admin.ts';
@@ -48,6 +47,7 @@ async function startServer() {
   attachRealtimeServer(server);
 
   if (process.env.NODE_ENV !== 'production') {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',

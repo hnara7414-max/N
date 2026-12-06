@@ -17,7 +17,7 @@ import {
   notifications,
 } from '../db/schema.ts';
 import {
-  AuthRequest,
+  type AuthRequest,
   optionalAuth,
   requireAuth,
   sanitizeUser,

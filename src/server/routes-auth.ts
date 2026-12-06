@@ -11,7 +11,7 @@ import {
   notifications,
 } from '../db/schema.ts';
 import {
-  AuthRequest,
+  type AuthRequest,
   requireAuth,
   sanitizeUser,
 } from '../middleware/auth.ts';

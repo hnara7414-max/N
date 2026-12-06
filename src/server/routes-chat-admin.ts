@@ -12,7 +12,7 @@ import {
   reports,
 } from '../db/schema.ts';
 import {
-  AuthRequest,
+  type AuthRequest,
   requireAuth,
   requireAdmin,
   sanitizeUser,

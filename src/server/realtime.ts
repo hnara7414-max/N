@@ -1,4 +1,4 @@
-import { Server as HttpServer } from 'http';
+import type { Server as HttpServer } from 'http';
 import { WebSocketServer, WebSocket } from 'ws';
 import { eq } from 'drizzle-orm';
 import { resolveBearerUser } from '../middleware/auth.ts';
